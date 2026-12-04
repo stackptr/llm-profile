@@ -17,7 +17,7 @@ You're the coordinator: you don't write code. Each sub-task gets its own thread,
 - Agent `gh` actions post under the user's GitHub account, so an agent's comments look human unless they're marked.
 - Processes a child starts (a test database, a dev server) outlive its turn and its thread.
 - T3 doesn't know PRs are stacked when they live in different threads. The tracker is the only record of the stack.
-- Claude Code's own permission rules still apply under T3's full-access mode, so a command matching an ask rule (such as `gh api` with `-X` or `-F`) waits for approval that nobody gives in an unattended run.
+- Claude Code's own permission rules still apply under T3's full-access mode, so a command matching an ask rule (such as `gh api` with `-X` or `-F`) waits for approval that nobody gives in an unattended run. Check PRs one command per call, and use `gh-graphql-read` for GraphQL reads.
 
 ## Setup
 
