@@ -2,8 +2,6 @@
 
 ## Hosts
 
-Each host is defined in rc; look there for its configuration.
-
 - Rhizome: personal laptop (M1 Max MacBook Pro), nix-darwin
 - lobtop: work laptop (M5 Pro MacBook Pro, 24 GB), nix-darwin
 - Stroma: Mac Studio (M5 Ultra, 96 GB), nix-darwin; serves local LLMs
@@ -11,7 +9,7 @@ Each host is defined in rc; look there for its configuration.
 - spore: VPS with 2 GB RAM, NixOS; build its config on glyph
 - zeta: Raspberry Pi 4, NixOS
 
-Before running anything that targets a host (`ssh`, rebuilds), run `hostname` so you don't target the current machine by mistake.
+Run `hostname` before anything that targets a host (`ssh`, rebuilds), so you don't target the current machine.
 
 ## Guardrails
 
@@ -32,19 +30,18 @@ Comment only what the code can't make clear. When a small change handles a surpr
 - PR title: `type: short description`. Write the description for a reviewer who knows the codebase: a short paragraph on what changed and why, sized to the idea rather than the diff. Name a file or symbol only when the reviewer needs it to follow the change; the diff shows the rest. Add verification steps only when something needs a human beyond CI. Check the draft with the revise-prose skill.
 - My git config requires signing, which you can't do (it needs an interactive GPG unlock). For commands that create commits, use `git -c commit.gpgsign=false …`, and never change git config to disable signing. Add a `Co-Authored-By:` trailer naming your model and tool to your commits; use an email no GitHub account owns, like `noreply@<tool domain>`.
 
-## Nix
+## Commands
 
-The `#` in `nix <subcommand> .#<output>` breaks permission prompts, so use these wrappers, which are installed on all my hosts:
+Permission rules match a command's prefix, so an allowed command asks when wrapped in a loop, function, `VAR=…;` or `cd … &&`. Run one command per call, using `git -C`, `gh -R` or parallel calls, and these wrappers (on all my hosts) for commands that ask:
 
+- `gh-graphql-read -f query=…` for `gh api graphql` reads
 - `nix-flake <subcommand> <output>` for `nix <subcommand> .#<output>`
-- `nixpkgs-eval foo` for `nix eval nixpkgs#foo`
-- `nixpkgs-run foo` for `nix run nixpkgs#foo`
-- `nixpkgs-shell foo` for `nix shell nixpkgs#foo`
+- `nixpkgs-eval foo`, `nixpkgs-run foo`, `nixpkgs-shell foo` for `nix eval`, `run` or `shell nixpkgs#foo`
 
-Don't install tools globally (`brew install`, `npm -g`, `pip install`, `cargo install`). For a one-off, use `nixpkgs-run` or `nixpkgs-shell`; for something I'll keep using, tell me to add it to rc; in a repo with a flake, add it to the devShell.
+Don't install tools globally (`brew install`, `npm -g`, `pip install`). For a one-off, use `nixpkgs-run` or `nixpkgs-shell`; for something I'll keep using, tell me to add it to rc; in a repo with a flake, add it to the devShell.
 
-Every host has a checkout of rc at ~/Development/rc: read it for questions about my setup, and leave it untouched unless you're working on rc. For an option's effective value, evaluate it rather than reading modules, so defaults and overrides are included: `cd ~/Development/rc && nix-flake eval nixosConfigurations.<host>.config.<option>` (`darwinConfigurations` for macOS hosts). The checkout can be behind origin or on a branch; check `git -C ~/Development/rc status` when that matters.
+Every host has a checkout of rc at ~/Development/rc: read it for questions about my setup, and leave it untouched unless you're working on rc. Evaluate an option rather than reading modules, so its value includes defaults and overrides: `cd ~/Development/rc && nix-flake eval nixosConfigurations.<host>.config.<option>` (`darwinConfigurations` for macOS hosts). It can be behind origin or on a branch (`git -C ~/Development/rc status`).
 
 ## Proposing rules
 
-When I correct something that should persist across sessions, or an instruction turns out to be wrong, don't edit standing instructions silently. For these global instructions, use the propose-rule skill; if it isn't available, end your reply with the proposed text and target file. A rule for one repo goes in that repo's CLAUDE.md or AGENTS.md instead, following its own conventions.
+When I correct something that should persist across sessions, or an instruction turns out to be wrong, don't edit standing instructions silently. For these global instructions, use the propose-rule skill; if it isn't available, end your reply with the proposed text and target file. A rule for one repo goes in that repo's CLAUDE.md or AGENTS.md instead.
