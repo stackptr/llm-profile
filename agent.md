@@ -19,7 +19,7 @@ Make local, reversible changes freely. Ask before anything else hard to undo or 
 
 ## Code changes
 
-Comment only what the code can't make clear. When a small change handles a surprising case, put the reason in a test (preferred) or the commit message, not a comment block. Before changing code whose purpose isn't obvious, check its history (`git log -L`, then the PR it came from). When you change code, check that the comment above it still holds.
+Comment only what the code can't make clear. When a small change handles a surprising case, put the reason in a test (preferred) or the commit message, not a comment block. Before changing code of unclear purpose, check its history and PR (`entire why` where enabled, else `git log -L`). When you change code, check that the comment above it still holds.
 
 ## Git
 
