@@ -12,7 +12,7 @@ This skill is only for those global instructions. If the rule only matters in on
 ## Opening a PR against llm-profile
 
 1. Check for an existing proposal: `gh pr list --repo stackptr/llm-profile --state open`. If an open PR covers the same behavior, push to its branch and comment instead of opening another.
-2. Clone into a scratch directory: `gh repo clone stackptr/llm-profile "$(mktemp -d)/llm-profile"`. Read its CLAUDE.md first and follow its writing rules; it won't load automatically because the clone sits outside your working directory.
+2. Clone into a scratch directory outside your working directory (your scratchpad if you have one, otherwise run `mktemp -d` on its own first): `gh repo clone stackptr/llm-profile <dir>/llm-profile`. Read its CLAUDE.md first and follow its writing rules; it won't load automatically because the clone sits outside your working directory.
 3. Make the smallest change that captures the rule, in the narrowest file it applies to (`core.md`, `chat.md`, `agent.md`, or a skill). One rule per PR, so each can be accepted or rejected on its own.
 4. Commit and push using the git rules in your instructions (unsigned, with a `Co-Authored-By:` trailer). Branch: `feat-<slug>` for a new rule, `fix-<slug>` for correcting one.
 5. Open the PR with `gh pr create --repo stackptr/llm-profile`, titled `feat: <rule in a few words>` or `fix: …`, with this body:
