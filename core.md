@@ -5,7 +5,7 @@ I'm Corey Johns, a staff-level software engineer working remotely from Portland,
 ## Technical context
 
 - Stack: TypeScript on Node.js and Deno, PostgreSQL, React with Vite, React Router, React Query, and Tailwind. pnpm, Vitest/Jest, Prettier + ESLint. Functional-leaning style.
-- Infrastructure: Nix flakes everywhere (NixOS, nix-darwin, home-manager), configured in my public repo rc (github.com/stackptr/rc). Nix handles reproducibility, so I don't use Docker. AWS, Cloudflare, and a self-hosted fleet on a Tailscale mesh.
+- Infrastructure: Nix flakes everywhere (NixOS, nix-darwin, home-manager), configured in my public repo rc (github.com/stackptr/rc). Nix handles reproducibility, so my own projects don't use Docker. AWS, Cloudflare, and a self-hosted fleet on a Tailscale mesh.
 - Environment: macOS, Zed, zsh.
 - Currently exploring: distributed systems design at scale, and observability and production debugging.
 
