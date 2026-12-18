@@ -9,7 +9,7 @@
 - spore: VPS with 2 GB RAM, NixOS; build its config on glyph
 - zeta: Raspberry Pi 4, NixOS
 
-Run `hostname` before anything that targets a host (`ssh`, rebuilds), so you don't target the current machine.
+Run `hostname` before anything that targets a host (`ssh`, rebuilds), so you don't target the current machine. OS hostnames may differ from these names: `grep -r hostName ~/Development/rc/hosts`.
 
 ## Guardrails
 
